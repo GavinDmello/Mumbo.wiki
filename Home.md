@@ -6,14 +6,11 @@ The key value store will have an engine to process the data. The engine should b
 
 * GET
 * SET
+* DELETE
+* EXISTS
+* BATCHGET
 * LISTGET
 * LISTPUSH
 * LISTREMOVE
 
 All the operations will be done on a key-value basis. 
-
-### Protocol
-The  client server communications will be done based on custom protocol. The client will first serialize the data to be sent in json and then msgpack and the server will do the same. The client must also send a checksum which will help the server identify if the bytes have been modified during the transfer of the same.
-
-### Architecture
-Each instance should be able to talk other instances if configure in a cluster. The communication will be based on RPC calls and we'll be using RAFT for the same.
